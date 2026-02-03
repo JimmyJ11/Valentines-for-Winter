@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentines</title>
+
+  <!-- Google Fonts for fancy cursive text -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #FF6B6B;
+      font-family: 'Dancing Script', cursive;
+      background: linear-gradient(135deg, #8B0000, #FF6B6B);
+      overflow: hidden;
+      position: relative;
+      flex-direction: column;
+    }
+
+    /* Subtle background sparkles */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg"><circle cx="1" cy="1" r="1" fill="white" /></svg>');
+      background-size: 20px 20px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5rem;
+      margin: 0 0 20px 0;
+      text-shadow: 2px 2px 10px rgba(255,182,193,0.8), 0 0 20px rgba(255,182,193,0.6);
+      position: relative;
+      z-index: 2;
+    }
+
+    p {
+      font-size: 2.5rem;
+      text-shadow: 1px 1px 6px rgba(255,182,193,0.6), 0 0 10px rgba(255,182,193,0.4);
+      position: relative;
+      z-index: 2;
+      margin-bottom: 40px;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #FF6B6B;
+      transform: rotate(-45deg);
+      animation: floatUp 6s linear infinite;
+      z-index: 1;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #FF6B6B;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(-45deg) scale(0.8);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) rotate(-45deg) scale(1);
+        opacity: 0;
+      }
+    }
+
+    .heart:nth-child(1) { left: 10%; animation-duration: 5s; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 20%; animation-duration: 6s; animation-delay: 1s; }
+    .heart:nth-child(3) { left: 30%; animation-duration: 4.5s; animation-delay: 0.5s; }
+    .heart:nth-child(4) { left: 50%; animation-duration: 5.5s; animation-delay: 1.5s; }
+    .heart:nth-child(5) { left: 60%; animation-duration: 6s; animation-delay: 0.2s; }
+    .heart:nth-child(6) { left: 70%; animation-duration: 5s; animation-delay: 1s; }
+    .heart:nth-child(7) { left: 80%; animation-duration: 6.5s; animation-delay: 0.8s; }
+
+    /* Buttons */
+    .buttons {
+      position: relative;
+      margin-top: 20px;
+      z-index: 2;
+    }
+
+    button {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      padding: 15px 30px;
+      margin: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    }
+
+    #yes {
+      background-color: #FFB6C1;
+      color: #8B0000;
+    }
+
+    /* Yes button hover glow effect */
+    #yes:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 20px #FFB6C1, 0 0 40px #FF69B4;
+    }
+
+    #no {
+      background-color: #8B0000;
+      color: #FFB6C1;
+      position: absolute;
+    }
+
+    /* Heart explosion hearts */
+    .explosion-heart {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background-color: #FF6B6B;
+      transform: rotate(-45deg);
+    }
+
+    .explosion-heart::before,
+    .explosion-heart::after {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background-color: #FF6B6B;
+      border-radius: 50%;
+    }
+
+    .explosion-heart::before {
+      top: -7.5px;
+      left: 0;
+    }
+
+    .explosion-heart::after {
+      left: 7.5px;
+      top: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div>
+    <h1>Will You Be My Valentines???</h1>
+    <p>Hiiii my pretty girl Winterrrr ꨄ︎︎</p>
+    <p>Love Jesse ꨄ︎︎</p>
+    <div class="buttons">
+      <button id="yes">Yes ❤︎⁠</button>
+      <button id="no">No :(</button>
+    </div>
+  </div>
+
+  <!-- Floating hearts -->
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+
+    // Initial position of "No" button
+    let noPosX = 300;
+    let noPosY = 20;
+    noBtn.style.left = noPosX + 'px';
+    noBtn.style.top = noPosY + 'px';
+
+    // "No" button runs away
+    document.addEventListener('mousemove', (e) => {
+      const mouseX = e.clientX;
+      const mouseY = e.clientY;
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const distance = Math.hypot(mouseX - (btnRect.left + btnRect.width / 2), mouseY - (btnRect.top + btnRect.height / 2));
+      if(distance < 100) {
+        const offsetX = (btnRect.left + btnRect.width / 2 - mouseX) * 1.5;
+        const offsetY = (btnRect.top + btnRect.height / 2 - mouseY) * 1.5;
+
+        noPosX = Math.min(window.innerWidth - btnRect.width, Math.max(0, noPosX + offsetX));
+        noPosY = Math.min(window.innerHeight - btnRect.height, Math.max(0, noPosY + offsetY));
+
+        noBtn.style.left = noPosX + 'px';
+        noBtn.style.top = noPosY + 'px';
+      }
+    });
+
+    // Heart explosion function
+    function createHeartExplosion(x, y) {
+      const colors = ["#FF6B6B", "#FFB6C1", "#FF69B4", "#FFC0CB"];
+      for(let i = 0; i < 30; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'explosion-heart';
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+        heart.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = Math.random() * 150 + 50;
+
+        heart.style.transition = 'transform 1s ease-out, opacity 1s ease-out';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) rotate(${Math.random() * 360}deg)`;
+          heart.style.opacity = 0;
+        }, 10);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 1000);
+      }
+    }
+
+    // Yes button click
+    yesBtn.addEventListener('click', (e) => {
+      const rect = yesBtn.getBoundingClientRect();
+      createHeartExplosion(rect.left + rect.width/2, rect.top + rect.height/2);
+      alert("YAY! ❤︎⁠ You didn't have a choice anyway");
+    });
+  </script>
+</body>
+</html>
